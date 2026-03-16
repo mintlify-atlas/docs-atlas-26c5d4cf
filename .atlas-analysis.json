@@ -1,0 +1,65 @@
+{
+  "projectType": "saas",
+  "projectName": "MyLights Media Browser",
+  "projectDescription": "A self-hosted local media browser for organizing, searching, and playing images, videos, and audio files, built with Next.js and a PHP/MySQL backend.",
+  "theme": "palm",
+  "primaryColor": "#6366f1",
+  "lightColor": "#818cf8",
+  "darkColor": "#4338ca",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": ["introduction", "quickstart"]
+          },
+          {
+            "group": "Setup",
+            "pages": ["setup/database", "setup/backend", "setup/frontend", "setup/deployment"]
+          },
+          {
+            "group": "Features",
+            "pages": ["features/media-browser", "features/search", "features/categories", "features/favorites", "features/playlists", "features/history"]
+          },
+          {
+            "group": "Architecture",
+            "pages": ["architecture/overview", "architecture/database-schema", "architecture/frontend", "architecture/backend"]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Endpoints",
+            "pages": ["api/overview", "api/search", "api/stats", "api/auth"]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Media grid browsing for images, videos, and audio files",
+    "Full-text and category-based search via PHP REST API",
+    "Automatic video thumbnail generation using FFmpeg",
+    "Favorites and watch history stored in localStorage",
+    "Playlist management",
+    "Category-based media organization",
+    "Media statistics dashboard (total count, size, type breakdown)",
+    "Inline media player overlay supporting video, image, and audio",
+    "Self-hosted with XAMPP (Apache + MySQL)",
+    "Deployment scripts for Windows (PowerShell) and Linux/macOS (Shell)"
+  ],
+  "publicApiSurface": [
+    "GET /backend/api/search.php?query=&type= — Search media by text and/or type",
+    "GET /backend/api/stats.php — Retrieve media database statistics",
+    "GET /backend/api/auth.php — Authentication endpoint (stub)",
+    "searchMedia(query, type): Promise<MediaItem[]> — Frontend API client function",
+    "getStats(): Promise<StatsData | null> — Frontend API client function",
+    "MediaItem { id, title, description, type, signature, url, thumbnail, duration, uploadDate }",
+    "StatsData { total_media, total_size_mb, avg_size_kb, by_type, latest_upload }",
+    "MediaType enum { IMAGE, VIDEO, AUDIO }"
+  ]
+}
